@@ -243,5 +243,22 @@ class TestDatabaseModels:
         assert BuildStatus.FAILED == "failed"
 
 
+
+
+class TestDockerComposeConfig:
+    """Tests for docker-compose configuration validation."""
+    
+    def test_validate_docker_compose_config_has_required_services(self):
+        """docker-compose config should have backend, frontend, and db services."""
+        from backend.app.core.config import validate_docker_compose_config
+        valid, msg = validate_docker_compose_config()
+        assert valid, f'Expected valid compose config, got: {msg}'
+
+    def test_validate_docker_compose_config_checks_healthchecks(self):
+        """docker-compose config should have healthchecks on required services."""
+        from backend.app.core.config import validate_docker_compose_config
+        valid, msg = validate_docker_compose_config()
+        assert valid, f'Expected valid compose config with healthchecks, got: {msg}'
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
