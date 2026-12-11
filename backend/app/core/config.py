@@ -109,6 +109,13 @@ def validate_docker_compose_config() -> tuple[bool, str]:
         if 'healthcheck' not in svc:
             return False, f'Service {svc_name} missing healthcheck'
 
+    # Check backend service has DATABASE_URL set
+    backend_svc = services.get('backend', {})
+    backend_env = backend_svc.get('environment', [])
+    db_url_found = any(env_var.startswith('DATABASE_URL=') or env_var.startswith('DATABASE_URL ') for env_var in backend_env)
+    if not db_url_found:
+        return False, 'Backend service missing DATABASE_URL environment variable'
+
     return True, 'Docker compose configuration is valid'
 """Application configuration using pydantic-settings."""
 from functools import lru_cache

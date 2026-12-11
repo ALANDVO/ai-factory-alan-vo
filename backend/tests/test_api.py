@@ -260,5 +260,11 @@ class TestDockerComposeConfig:
         valid, msg = validate_docker_compose_config()
         assert valid, f'Expected valid compose config with healthchecks, got: {msg}'
 
+    def test_validate_docker_compose_config_checks_database_url(self):
+        """docker-compose config should have DATABASE_URL set on backend service."""
+        from backend.app.core.config import validate_docker_compose_config
+        valid, msg = validate_docker_compose_config()
+        assert valid, f'Expected valid compose config with DATABASE_URL, got: {msg}' 
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
