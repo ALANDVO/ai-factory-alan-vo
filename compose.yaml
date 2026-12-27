@@ -12,7 +12,7 @@ services:
       - BASE=/home/appuser/ai-factory/repos
       - LOG=/home/appuser/ai-factory/pushed.log
       - STATE=/home/appuser/ai-factory/state.json
-      - DATABASE_URL=sqlite+aiosqlite:///./ai_factory.db
+      - DATABASE_URL=postgresql+psycopg2://ai_factory:ai_factory_pass@db:5432/ai_factory
       - KEYCLOAK_URL=${KEYCLOAK_URL}
       - KEYCLOAK_REALM=${KEYCLOAK_REALM}
       - KEYCLOAK_CLIENT_ID=${KEYCLOAK_CLIENT_ID}
