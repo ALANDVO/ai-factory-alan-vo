@@ -266,5 +266,16 @@ class TestDockerComposeConfig:
         valid, msg = validate_docker_compose_config()
         assert valid, f'Expected valid compose config with DATABASE_URL, got: {msg}' 
 
+
+    def test_validate_docker_compose_config_checks_frontend_proxy(self):
+        """docker-compose config should have frontend proxy configured for API calls to backend."""
+        import os
+        vite_config = os.path.join('/var/lib/alan-portfolio/workspaces/alan/ai-factory-alan-vo/frontend', 'vite.config.ts')
+        with open(vite_config) as f:
+            config_content = f.read()
+        # Check that the vite config has proxy configured for /api to backend
+        assert "/api" in config_content, "vite.config.ts should have /api proxy route"
+        assert "localhost:8000" in config_content, "vite.config.ts should proxy to backend on localhost:8000"
+        assert "changeOrigin" in config_content, "vite.config.ts should have changeOrigin set"
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
